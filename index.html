@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Little Reminder 🌷</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff0f5;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 32px;
+            text-shadow: 0 0 10px rgba(214, 51, 132, 0.25);
+    
+        }
+         .card {
+    background: white;
+    padding: 30px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 16px;
+}
+    .card {
+    animation: fadeIn 1.5s ease;
+    animation: cardEntrance 1s ease-out, floatCard 4s ease-in-out 1s infinite;  
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+   button {
+    margin-top: 15px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #d63384;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.45);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+      .flower {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    opacity: 0.8;    
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+   #surprise {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: #fff0f5;
+    color: #d63384;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(10px); 
+    transition: opacity 1s ease;
+}
+
+#surprise.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+      .hidden {
+    display: none;
+}
+      .intro {
+    color: #888;
+    font-size: 15px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 1s ease;    
+}
+     #typing::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+    margin-left: 3px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+} 
+    .music-note {
+    margin-top: 5px;
+    margin-bottom: 15px;
+    color: #999;
+    font-size: 12px;
+    font-style: italic;
+}
+     #musicButton {
+    background: #8e6bbd;
+}
+
+#musicButton:hover {
+    background: #7554a5;
+}
+    @keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+    @keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    .closing {
+    margin-top: 25px;
+    color: #777;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    opacity: 0;
+    animation: closingFade 2s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes closingFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    
+    #openButton {
+    transform: scale(1.15);
+    padding: 18px 50px;
+    font-size: 20px;
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.35);
+}
+
+
+#openButton:hover {
+    transform: scale(1.1);
+}
+    #openButton:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 12px rgba(214, 51, 132, 0.25);
+}
+    #memoryPhoto {
+    width: 80%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 18px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;  
+}
+    .photo {
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 1s ease;
+}
+
+.photo.show {
+  opacity: 1;
+  transform: scale(1);
+}
+   #memoryPhoto {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#memoryPhoto.show {
+  opacity: 1;
+  transform: scale(1);
+}   
+    </style>
+</head>
+
+<body>
+    <div class="flowers"></div>
+
+    <div class="card">
+    <h1 id="typing"></h1>
+     <button id="musicButton" onclick="toggleMusic()">🎵 Play Music</button>
+     <p class="music-note">Put on some music while you're here 🎶</p>
+      
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio> 
+
+    <p class="intro">
+    I made this little thing for you. 🤍
+</p>
+
+    <button id="openButton"
+      onclick="openMessage()">Open it 💌</button>
+      
+      <img id="memoryPhoto" src="photo.jpg" alt="A little memory">
+      
+      <button onclick="showMessage()">A little surprise 💌</button>
+
+    <div id="message" class="hidden">
+        <p>
+            I know you're doing your best.
+        </p>
+
+        <p>
+            Even when things feel exhausting,
+            please remember that you're doing great.
+        </p>
+
+        <p>
+            Take a deep breath, rest when you need to,
+            and keep going at your own pace. 🤍
+        </p>
+
+        <p>
+            You got this! ✨
+        </p>
+
+        <p id="surprise"></p>
+         <p class="closing">
+    Take your time. You don't have to have everything figured out. 🤍
+</p>
+    </div>
+        
+    </div>
+
+</>
+    
+<script>
+    function showMessage() {
+    const surprise = document.getElementById("surprise");
+
+    surprise.innerHTML =
+    "No matter how tiring today is, please remember that you're doing your best. I'm proud of you. 🤍✨<br><br>And hey... don't forget to be kind to yourself today. 🌷";
+      
+
+    surprise.classList.add("show");
+}
+    function openMessage() {
+    document.getElementById("message").classList.remove("hidden");
+    const photo = document.getElementById("memoryPhoto");
+    photo.style.opacity = "1";  
+}
+     
+    function createFlower() {
+    const flower = document.createElement("div");
+
+    flower.classList.add("flower");
+    const flowers = ["🌸", "🌷", "🌺", "🌼", "💮"];
+flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (15 + Math.random() * 20) + "px";
+    flower.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 7000);
+}
+
+setInterval(createFlower, 500);
+
+  let musicPlaying = false;
+
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    const button = document.getElementById("musicButton");
+
+    if (musicPlaying) {
+        music.pause();
+        button.innerHTML = "🎵 Play Music";
+        musicPlaying = false;
+    } else {
+        music.play();
+        button.innerHTML = "⏸ Pause Music";
+        musicPlaying = true;
+    }
+}
+  const typingText = "Hey, you... 🌷";
+let typingIndex = 0;
+
+function typeText() {
+    if (typingIndex < typingText.length) {
+        document.getElementById("typing").innerHTML += typingText.charAt(typingIndex);
+        typingIndex++;
+        setTimeout(typeText, 100);
+    }
+      if (typingIndex === typingText.length) {
+        setTimeout(() => {
+            document.querySelector(".intro").style.opacity = "1";
+        }, 500);
+    }
+}
+
+typeText();
+</script>
+</body>
+</html>
